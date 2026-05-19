@@ -1,0 +1,25 @@
+{
+	"folders": [
+		{
+			"name": "Client",
+			"path": "client/src"
+		},
+		{
+			"name": "Server",
+			"path": "server/src"
+		},
+		{
+			"name": "Shared",
+			"path": "shared/src"
+		},
+		{
+			"name": "Engine",
+			"path": "engine/src"
+		},
+		{
+			"name": "root",
+			"path": "."
+		}
+	],
+	"settings": {}
+}

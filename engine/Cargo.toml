@@ -1,0 +1,78 @@
+[package]
+# name = "gengine-impact-2"
+name = "engine"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+vulkano = { workspace = true }
+"vulkano-shaders" = { workspace = true }
+"raw-window-handle" = { workspace = true }
+
+"winit" = { workspace = true }
+
+"glam" = { workspace = true }
+"tobj" = { workspace = true }
+"image" = { workspace = true }
+"rapier3d" = { workspace = true }
+
+foldhash ={ workspace = true }
+
+ahash = "0.8.11"
+
+# Networking stuff
+# rustls = { version = "0.23.25", features = ["dangerous_configuration", "quic"] } # TLS
+rustls = { workspace = true } # TLS
+tokio = { workspace = true } # Async
+quinn = { workspace = true } # UDP based protocol
+rcgen = { workspace = true } # Key-gen
+arboard = { workspace = true } # clipboard support
+minicbor-serde = { workspace = true } # Serialization
+serde = { workspace = true } # Serialization
+serde-value = {workspace = true}
+strum_macros = { workspace = true }
+# Logging 🌳🪓
+tracing = { workspace = true }
+anyhow = { workspace = true }
+tracing-subscriber = { workspace = true }
+profiling = { workspace = true }
+# whatever
+lazy_static = "1.5.0"
+# luau runtime
+mlua = {version = "0.10.3", features = ["luau", "async", "send", "error-send", "serialize", "userdata-wrappers"]}
+num-traits = "0.2.19"
+# timing
+full_moon = {version = "1.2.0", features = ["luau"]}
+serial_test = "3.2.0"
+
+# UI stuff
+imgui = { workspace = true }
+
+# ECS
+hecs = { workspace = true }
+hecs-schedule = { workspace = true }
+
+# audio stuff
+rodio = { workspace = true }
+# wawa
+uuid = {version = "1.16.0", features = ["std", "v4", "serde", "zerocopy"]}
+noise = "0.9.0"
+zstd = "0.13.3"
+crc32fast = "1.4.2"
+dashmap = "6.1.0"
+
+[dev-dependencies]
+criterion = { version = "0.5.1", features = ["html_reports"] }
+memoffset = "0.9"
+
+[[bench]]
+name = "instrument_benchmark"
+harness = false
+
+[[bench]]
+name = "graph_benchmark"
+harness = false
+
+[features]
+profiling = ["profiling/profile-with-tracy"]
+shader-debug = ["vulkano-shaders/shaderc-debug"]
