@@ -1,3 +1,5 @@
+#![allow(dead_code)]
+
 use engine::networking::client::ClientTransport;
 use shared::StreamType;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};

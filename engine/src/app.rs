@@ -106,7 +106,7 @@ impl<T> ApplicationHandler for App<T> {
             })
         }).unwrap_or(Duration::from_secs_f64(1.0 / 60.0));
         self.target_frame_duration = Some(target_duration);
-        let mut renderer = Renderer::new(window.clone(), self.instance.clone(), window.inner_size());
+        let renderer = Renderer::new(window.clone(), self.instance.clone(), window.inner_size());
 
         self.window = Some(window.clone());
         self.renderer = Some(renderer);

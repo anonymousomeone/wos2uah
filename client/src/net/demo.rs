@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 use shared::{ChatMessage, Message, StreamType};
 use engine::networking::client::ClientTransport;
 use std::sync::Arc;

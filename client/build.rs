@@ -1,9 +1,11 @@
+#![allow(unreachable_code)]
 use std::path::Path;
 use std::{env, fs};
 use engine::pak::encode::PakFileBuilder;
 use std::fs::File;
 
 fn main() {
+    // return;
     let target_dir = env::var("CARGO_TARGET_DIR").unwrap_or_else(|_| {
         let manifest_dir = env::var("CARGO_MANIFEST_DIR").unwrap();
         Path::new(&manifest_dir).join("../target").to_string_lossy().to_string()
